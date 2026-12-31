@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شو يعني هالرسالة؟ · Shakra</title>
+<meta name="description" content="الصق رسالة SMS أو واتساب مشبوهة وبتشوف علامات الخطر اللي فيها بالعربي، وشو يعني كل علامة، وشو تعمل. دليل مش حكم، بلا رفع وبلا حساب.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23070a10'/%3E%3Cpath d='M11 8h11l-4 8 4 8H11l4-8z' fill='%23ff2f4d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="brand" href="https://shakrama.blogspot.com/" title="Shakra, free coding and cyber security lessons">
+    <img class="brand-logo" src="logo.png" alt="Shakra logo" width="52" height="52">
+    <span class="brand-text">
+      <span class="mark">SHAKRA<span class="slash">/</span></span>
+      <span class="tag">Free coding &amp; cyber security lessons · تعلّم البرمجة والأمن السيبراني مجاناً</span>
+    </span>
+  </a>
+  <nav class="links" aria-label="Shakra links">
+    <a href="https://shakrama.blogspot.com/">Blog</a>
+    <a href="https://github.com/shakra000">GitHub</a>
+    <a href="https://www.youtube.com/@Shakra_2200">YouTube</a>
+  </nav>
+</header>
+
+<main>
+  <p class="print-title">Shakra · شو يعني هالرسالة؟ · github.com/shakra000/shakra-web-scamcheck</p>
+  <h1>شو يعني هالرسالة؟</h1>
+  <p class="lede ar" lang="ar" dir="rtl">وصلتك رسالة SMS أو واتساب وفيها رابط أو طلب رمز أو غرامة أو طرد؟ الصقها هون وبتشوف علامات الخطر اللي فيها، وشو يعني كل علامة، وشو تعمل بعدها. الرسالة ما بتطلع من هالصفحة: ما في رفع ولا حساب ولا تخزين.</p>
+  <p class="lede" dir="ltr">Got a text or a WhatsApp message with a link, a code request, a fine or a parcel? Paste it here and see the danger signs it carries, what each one means, and what to do next. The message never leaves this page: no upload, no account, nothing stored.</p>
+
+  <p class="guide-line"><b>هاي الصفحة دليل مش حكم.</b> بتوريك العلامات المعروفة وبتقول لك وين تتحقّق. ما في فحص بيضمن إنه رسالة آمنة، والاحتيال بيتغيّر كل شهر. <span class="en">This is a guide, not a verdict.</span></p>
+
+  <div class="layout">
+    <section class="card input-col" aria-label="الصق الرسالة">
+      <h2>١. الصق الرسالة</h2>
+      <label class="field">
+        <span class="fl">نص الرسالة كامل <span class="en">(the whole message)</span></span>
+        <textarea id="msg" rows="9" dir="auto" spellcheck="false" placeholder="الصق هون الرسالة متل ما وصلتك، مع الرابط إذا فيها رابط."></textarea>
+        <small>بتنحلّل وأنت عمّال تكتب. ما في شي بينرفع على أي سيرفر.</small>
+      </label>
+
+      <label class="field">
+        <span class="fl">مين اللي بعتها؟ <span class="en">(who sent it?)</span></span>
+        <select id="sender">
+          <option value="unknown">ما بعرف / مش متأكد</option>
+          <option value="company">اسم شركة أو مؤسسة ظاهر (مش رقم)</option>
+          <option value="number">رقم موبايل عادي</option>
+        </select>
+        <small>هاد بيفرق: البنك ما بيبعت من رقم موبايل عادي.</small>
+      </label>
+
+      <div class="toolbar">
+        <button type="button" class="ghost" id="ex-fine">مثال: مخالفة سير</button>
+        <button type="button" class="ghost" id="ex-friend">مثال: صاحبك بيطلب كود</button>
+        <button type="button" class="ghost" id="ex-real">مثال: رسالة بنك حقيقية</button>
+        <button type="button" class="ghost" id="clear">مسح</button>
+      </div>
+    </section>
+
+    <section class="card result-col" aria-label="النتيجة">
+      <div class="result-head">
+        <h2>٢. شو طلع فيها</h2>
+      </div>
+
+      <div class="verdict" id="verdict">
+        <span class="v-mark" id="v-mark">؟</span>
+        <div class="v-text">
+          <p class="v-title" id="v-title">لسا ما في رسالة</p>
+          <p class="v-sub" id="v-sub">الصق رسالة وبتبيّن النتيجة هون.</p>
+        </div>
+      </div>
+
+      <div class="steps" id="steps" hidden>
+        <h3>شو تعمل هلق</h3>
+        <ol id="steps-list"></ol>
+      </div>
+
+      <div class="signs" id="signs"></div>
+
+      <div class="quiet" id="quiet" hidden>
+        <h3>علامات صغيرة موجودة، بس مش خطر</h3>
+        <ul id="quiet-list"></ul>
+      </div>
+    </section>
+  </div>
+
+  <section class="card limits">
+    <h2>شو ما بتعمله هالصفحة</h2>
+    <ul>
+      <li><strong>دليل مش حكم.</strong> بتقرأ نص الرسالة بس: ما بتعرف مين بعتها فعلاً، ولا إذا كان الرابط بعده شغّال، ولا إذا كان الرقم مسجّل باسم حد.</li>
+      <li><strong>ما في فحص بيضمن الأمان.</strong> رسالة ممكن تكون خطرة وما فيها ولا علامة من اللي هون، ورسالة حقيقية ممكن يكون فيها علامة. اللي بيحسم هو إنك تتحقّق من الجهة على رقمها أو تطبيقها الرسمي.</li>
+      <li><strong>ما تحوّل الرسالة لحدا</strong> ولا تعيد إرسالها، حتى لصاحبك: الرابط بيفضل خطر.</li>
+      <li>ما بتعرف إذا الرابط بيفتح صفحة بتسرق كلمة السر: هون بس بتشوف شكل الرابط والعلامات اللي حواليه.</li>
+      <li>الرسالة ما بتطلع من المتصفح: ما في رفع ولا سيرفر ولا تخزين. بعد ما تفتح الصفحة بتشتغل حتى بلا إنترنت. الشبكة الوحيدة على الصفحة هي عدّاد الزيارات بالفوتر.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p dir="ltr">Built by <a href="https://shakrama.blogspot.com/">Shakra</a> · MIT licence · No cookies, no personal data. Visits: <span id="visits">&mdash;</span>.
+     <span class="foot-links"><a href="https://shakrama.blogspot.com/">Blog</a> · <a href="https://github.com/shakra000">GitHub</a> · <a href="https://www.youtube.com/@Shakra_2200">YouTube</a></span></p>
+</footer>
+
+<script src="check.js"></script>
+<script src="app.js"></script>
+<script>
+(function () {
+  var el = document.getElementById("visits");
+  if (!el || !window.fetch) return;
+  fetch("https://abacus.jasoncameron.dev/hit/shakra-tools/shakra-web-scamcheck", { cache: "no-store" })
+    .then(function (r) { return r.json(); })
+    .then(function (data) { if (data && typeof data.value === "number") el.textContent = data.value; })
+    .catch(function () {});
+})();
+</script>
+</body>
+</html>

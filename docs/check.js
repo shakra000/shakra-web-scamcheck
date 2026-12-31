@@ -444,10 +444,18 @@ var ScamCheck = (function () {
       },
       find: function (text, ctx) {
         if (ctx.sender !== "number") return false;
+        var official = ["البنك", "المصرف", "بنك", "شركه", "مؤسسه", "وزاره", "هيئه", "دائره",
+          "bank", "company", "ministry", "authority"];
+        if (has(text, official)) return true;
+        /* A company name at the very start is how an official sender presents
+           itself; the same word in the middle of a chat is not a claim. */
         for (var b = 0; b < BRANDS.length; b++) {
-          if (has(text, BRANDS[b].names)) return true;
+          for (var n = 0; n < BRANDS[b].names.length; n++) {
+            var at = text.indexOf(normalize(BRANDS[b].names[n]));
+            if (at !== -1 && at < 40) return true;
+          }
         }
-        return has(text, ["البنك", "المصرف", "الشركه", "المؤسسه", "الدوله", "وزاره", "bank", "ministry"]);
+        return false;
       }
     },
     {
